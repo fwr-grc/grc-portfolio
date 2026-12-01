@@ -1,0 +1,33 @@
+# HOW TO USE THIS FILE
+# In your GitHub repo choose: Add file > Create new file
+# Name it exactly:   .github/workflows/deploy.yml
+# Paste everything BELOW the line of dashes into the file, then click Commit changes.
+# ------------------------------------------------------------------------------
+name: Deploy Portfolio to GitHub Pages
+
+# Runs every time you push to main. No manual steps after that.
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build and deploy site
+        run: mkdocs gh-deploy --force

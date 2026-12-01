@@ -1,0 +1,53 @@
+# ---- CHANGE THESE THREE LINES ------------------------------------------
+# Keep the quote marks. Keep the spaces. Only change the words.
+site_name: "YOUR NAME - GRC Portfolio"
+site_description: "GRC portfolio and project write-ups"
+site_url: "https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/"
+# -------------------------------------------------------------------------
+
+theme:
+  name: material
+  font:
+    text: Lato
+    code: IBM Plex Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - css/custom.css
+
+# The menu at the top of your site.
+# - Change the words before the colon to your project names.
+# - Do not change the file names after the colon.
+# - Add a line for each new page. Delete the line when you delete a page.
+# - Spaces matter: line new lines up exactly with the ones above them.
+nav:
+  - Home: index.md
+  - Projects:
+      - Example - Access Reviews: automation/example-access-review-automation.md
+      - Example - Vendor Risk Analysis: automation/example-vendor-risk-analysis.md
+      - Your Project 01 - Built something: automation/project-placeholder.md
+      - Your Project 02 - Analyzed something: automation/project-analysis-template.md
+  - Templates: templates.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
